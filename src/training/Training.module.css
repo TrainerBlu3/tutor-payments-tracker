@@ -1,0 +1,33 @@
+.practice {
+  container-type: inline-size;
+}
+
+.detailedProgress {
+  display: none;
+}
+
+/* The em threshold follows text scaling as well as available width. */
+@container (min-width: 48em) {
+  .compactProgress {
+    display: none;
+  }
+
+  .detailedProgress {
+    display: block;
+  }
+}
+
+/* Receives focus when the step changes, for keyboard and screen-reader users; a ring here would only be noise. */
+.stepFocus:focus {
+  outline: none;
+}
+
+.sampleInput::placeholder {
+  color: var(--mantine-color-text);
+  opacity: 1;
+}
+
+.tableScroll:focus-visible {
+  outline: 2px solid var(--mantine-primary-color-filled);
+  outline-offset: 2px;
+}

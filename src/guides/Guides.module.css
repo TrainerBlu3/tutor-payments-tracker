@@ -1,0 +1,112 @@
+/* Guides have their own colour, Lake (Sky in dark mode), so a guide target is never confused with the Cherry of the
+   active tab underline and the app's buttons. The solid ring in the text colour stays reserved for keyboard focus. */
+.highlight {
+  --guide-ring: var(--mantine-color-lake-6);
+  position: relative;
+}
+
+:global([data-mantine-color-scheme='dark']) .highlight {
+  --guide-ring: var(--mantine-color-sky-6);
+}
+
+/* Buttons and cards clip overflow by default, which would cut the ring off. */
+.highlight.highlight {
+  overflow: visible;
+}
+
+.highlight::after {
+  content: '';
+  position: absolute;
+  inset: -6px;
+  border: 2px solid var(--guide-ring);
+  border-radius: var(--mantine-radius-md);
+  pointer-events: none;
+  z-index: 200;
+}
+
+.highlight:focus-visible,
+:global([data-guide^='nav-']):focus-visible {
+  outline: 2px solid var(--mantine-color-text);
+  outline-offset: 1px;
+}
+
+/* A word with an explanation. Dotted underline in the guide colour, so it doesn't read as a link that leaves the page. */
+.term {
+  --guide-ring: var(--mantine-color-lake-6);
+  display: inline;
+  font: inherit;
+  color: inherit;
+  text-decoration: underline dotted var(--guide-ring) 2px;
+  text-underline-offset: 3px;
+  cursor: help;
+}
+
+:global([data-mantine-color-scheme='dark']) .term {
+  --guide-ring: var(--mantine-color-sky-6);
+}
+
+.term:hover {
+  text-decoration-style: solid;
+}
+
+.term:focus-visible {
+  outline: 2px solid var(--mantine-color-text);
+  outline-offset: 1px;
+}
+
+.dock {
+  position: fixed;
+  right: max(16px, env(safe-area-inset-right));
+  bottom: max(16px, env(safe-area-inset-bottom));
+  width: min(24rem, calc(100vw - 32px));
+  max-height: calc(100dvh - 32px);
+  overflow-y: auto;
+  z-index: 220;
+  container-type: inline-size;
+}
+
+.dock:focus-visible,
+.tooltip:focus-visible {
+  outline: 2px solid var(--mantine-color-text);
+  outline-offset: 2px;
+}
+
+.tooltip {
+  width: min(24rem, calc(100vw - 24px));
+  max-height: calc(100dvh - 24px);
+  overflow-y: auto;
+}
+
+.completionActions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--mantine-spacing-sm);
+}
+
+@container (max-width: 14em) {
+  .completionActions {
+    grid-template-columns: 1fr;
+  }
+}
+
+.completionAction {
+  min-height: 2.75rem;
+  height: auto;
+  padding-block: 0.625rem;
+}
+
+.actionLabel {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  text-align: center;
+}
+
+.reminder {
+  max-height: calc(100dvh - 24px);
+  overflow-y: auto;
+}
+
+.guideRow + .guideRow {
+  border-top: 1px solid var(--mantine-color-default-border);
+  padding-top: var(--mantine-spacing-sm);
+}
